@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  font-family: "Space Grotesk", "Avenir Next", "Gill Sans", sans-serif;
+  background: #f0f4f8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, #dbe7ff 0%, #bdcde6 45%, #a8b9d3 100%);
+}
+
+.frame {
+  position: relative;
+  padding: 26px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(222, 232, 246, 0.95), rgba(197, 210, 229, 0.95));
+  box-shadow: 0 24px 54px rgba(26, 37, 58, 0.22);
+}
+
+canvas {
+  display: block;
+  border-radius: 20px;
+  border: 4px solid #2a3044;
+  background: #6c4b9d;
+}
+
+.hud {
+  position: absolute;
+  left: 28px;
+  top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 56px);
+  padding: 8px;
+  border-radius: 14px;
+  font-size: 16px;
+  color: #0c1420;
+  background: rgba(245, 252, 255, 0.72);
+  border: 1px solid rgba(27, 36, 48, 0.15);
+  box-shadow: 0 10px 24px rgba(17, 23, 33, 0.12);
+  pointer-events: none;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(230, 242, 255, 0.95));
+  border: 1px solid rgba(26, 36, 52, 0.15);
+}
+
+.hud-chip strong {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2b3a4e;
+}

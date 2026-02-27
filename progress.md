@@ -1,0 +1,26 @@
+Original prompt: Build and iterate a playable web game in this workspace, validating changes with a Playwright loop.
+
+- Initialized workspace with progress tracking.
+- Added initial game scaffold: index.html, style.css, game.js with menu, play loop, controls, enemies, collectibles, scoring, fullscreen, and render_game_to_text/advanceTime hooks.
+- Adjusted controls to align with Playwright action mapping (arrow keys move, space jump, B shoot, A/P pause).
+- Tried to run Playwright client; local install of playwright failed due to network (ENOTFOUND registry.npmjs.org). Need connectivity or preinstalled Playwright to run tests.
+- Added 3-level progression with increasing enemy density/speed/health and distinct backdrop palettes per level.
+- Added persistent top-5 high score list using localStorage and display on gameover/victory overlays.
+- Upgraded HUD into larger styled stat chips and added live level display.
+- Playwright loop now runs after installing browser runtime and linking module resolution for the provided skill client.
+- Visual check from /output/web-game/shot-0.png confirms new in-canvas HUD chips are visible and larger.
+- State output confirms level metadata and high score array are exposed in render_game_to_text.
+- TODO: Run additional scripted scenarios that fully clear level 1 and progress into levels 2-3 to visually confirm all backdrop themes and end-of-run high score updates.
+- TODO: Add a deterministic automated scenario for forced gameover/victory to validate overlay high score rendering end-to-end.
+- Fixed duplicate HUD by disabling the HTML HUD layer and keeping only the in-canvas HUD style.
+- Fixed HUD chip text alignment by setting explicit canvas textAlign/textBaseline in drawHudChip and restoring context after each chip.
+- Added safe-spawn logic: player now starts each run/level grounded on the floor platform, positioned away from nearby enemies, with brief spawn invulnerability.
+- Added two new harder levels with unique backdrops: Cinder Span and Void Apex (total levels now 5).
+- Updated menu copy to reflect five level progression.
+- Verified updated game.js parses cleanly with node --check.
+- Fixed spawn color issue: invulnerability no longer forces red tint. Added separate hurtFlash timer so red only appears when taking damage.
+- Art style refactor: replaced bright flat visuals with neon sunset canyon look (layered mountains, sun disk, atmospheric vignette).
+- Platform art updated to rocky blocks with bright grass edges; enemies/player/collectibles restyled to fit the new theme.
+- HUD chips rethemed to darker sci-fi capsules to match reference style.
+- Updated frame/canvas CSS to match chunky rounded cabinet look around the playfield.
+- Validation note: game.js syntax check passes; Playwright capture rerun was not executed because escalation was declined.
